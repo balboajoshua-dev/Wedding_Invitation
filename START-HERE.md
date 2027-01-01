@@ -1,6 +1,6 @@
 # Rei & Geneva — wedding website source
 
-This export contains the latest published source, including the private invitation-code RSVP flow, organizer dashboard, CSV export, editable venue details, and Google Maps QR codes.
+This source includes the full local wedding application and a separate static version for GitHub Pages.
 
 ## Open in Visual Studio Code on Windows
 
@@ -55,8 +55,15 @@ If you rebuild, recreate the local dist/server/.dev.vars file if the build remov
 - package.json — dependencies and project commands.
 - README.md — additional framework and local configuration notes.
 
-## Independent hosting
+## Publish the static version with GitHub Pages
 
-The original application uses Vinext (React/TypeScript) with a Cloudflare Workers runtime and D1 database. To publish independently, configure your own hosting project, D1 binding named DB, apply migrations, and set ADMIN_PASSWORD as a secret. The existing .openai/hosting.json describes the original Sites deployment; use your own hosting configuration for an independent deployment. This archive does not include live guest lists, RSVP records, production credentials, dependencies, or Git metadata. Guest data and the production organizer password are held separately from source code. The local database starts empty. Verify your deployment's access controls before publishing; the admin password alone is not a full account-management system.
+The GitHub Pages build is a static invitation and does not need a Cloudflare account or database. It keeps the wedding design, venue maps, and countdown, but cannot provide guest-name search, RSVP submission, organizer access, or Excel import. Guests are asked to contact the couple using the details on their invitation.
+
+1. Push this repository to GitHub.
+2. In the repository, open **Settings > Pages** and select **GitHub Actions** as the build and deployment source if prompted.
+3. The workflow in `.github/workflows/pages.yml` builds and deploys the static site when changes are pushed to `main`; it can also be started manually from the **Actions** tab.
+4. The project site URL will be `https://balboajoshua-dev.github.io/Wedding_Invitation/`.
+
+Use `npm run build:pages` to build the Pages version locally and `npm run preview:pages` to preview it. The regular `npm run build` and `npm start` commands continue to run the full local Worker application with its existing RSVP and organizer features. Neither build includes local `.dev.vars` values or the local database.
 
 Original published source commit: d0e206be81b74f556f3c79cf2313bd28af027c02
