@@ -25,6 +25,8 @@ jobs:
           cache: npm
       - run: npm run install:ci
       - run: npm run build:pages
+        env:
+          VITE_CLOUDFLARE_APP_URL: ${{ vars.CLOUDFLARE_APP_URL }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

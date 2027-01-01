@@ -55,14 +55,18 @@ If you rebuild, recreate the local dist/server/.dev.vars file if the build remov
 - package.json — dependencies and project commands.
 - README.md — additional framework and local configuration notes.
 
-## Publish the static version with GitHub Pages
-
-The GitHub Pages build is a static invitation and does not need a Cloudflare account or database. It keeps the wedding design, venue maps, and countdown, but cannot provide guest-name search, RSVP submission, organizer access, or Excel import. Guests are asked to contact the couple using the details on their invitation.
+## Publish the invitation and RSVP app
 
 1. Push this repository to GitHub.
-2. In the repository, open **Settings > Pages** and select **GitHub Actions** as the build and deployment source if prompted.
-3. The workflow in `.github/workflows/pages.yml` builds and deploys the static site when changes are pushed to `main`; it can also be started manually from the **Actions** tab.
-4. The project site URL will be `https://balboajoshua-dev.github.io/Wedding_Invitation/`.
+2. In the GitHub repository, open **Settings > Pages** and select **GitHub Actions** as the build and deployment source if it is not already selected.
+3. Create a Cloudflare account, enable its `workers.dev` subdomain, and create a D1 database named `rei-geneva-rsvp`. Copy the database UUID and your account ID.
+4. Create a Cloudflare API token scoped to this account with **Workers Scripts: Edit** and **D1: Edit** permissions.
+5. In the GitHub repository, open **Settings > Secrets and variables > Actions** and add these secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_ADMIN_PASSWORD`. Add the D1 UUID as the variable `CLOUDFLARE_D1_DATABASE_ID`. Use a strong organizer password.
+6. Push to `main` or manually run **Deploy RSVP app to Cloudflare** in the **Actions** tab. The workflow builds the full app, applies the D1 migration, deploys the Worker, and installs the organizer password.
+7. Copy the `workers.dev` URL from the successful Cloudflare deployment. Add it as the GitHub Actions variable `CLOUDFLARE_APP_URL`, then run **Deploy GitHub Pages**. The Pages invitation will link its RSVP and Organizer access buttons to the Cloudflare app.
+8. Open the Cloudflare app at `https://<worker-url>/?admin=1`, sign in with the organizer password, and add/import the guest list and seat allocations. Guests can then search their name and submit an RSVP; the dashboard shows their saved response.
+
+GitHub Pages remains the public invitation page. The full RSVP app and organizer dashboard run on Cloudflare because static Pages cannot save responses.
 
 Use `npm run build:pages` to build the Pages version locally and `npm run preview:pages` to preview it. The regular `npm run build` and `npm start` commands continue to run the full local Worker application with its existing RSVP and organizer features. Neither build includes local `.dev.vars` values or the local database.
 
