@@ -1,0 +1,3 @@
+import {sqliteTable,text,integer} from "drizzle-orm/sqlite-core";
+export const guests=sqliteTable("guests",{id:text("id").primaryKey(), name:text("name").notNull(), seats:integer("seats").notNull(), status:text("status").notNull().default("pending"), count:integer("count").notNull().default(0), note:text("note").notNull().default("")});
+export const details=sqliteTable("details",{id:integer("id").primaryKey(), ceremony:text("ceremony").notNull(), ceremonyTime:text("ceremony_time").notNull(), reception:text("reception").notNull(), receptionTime:text("reception_time").notNull(), deadline:text("deadline").notNull()});
